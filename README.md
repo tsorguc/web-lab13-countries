@@ -23,4 +23,4 @@ vendor/bin/phpunit                   # the unit tests
 
 ## Red run (not deployed)
 
-- Failed GitHub Actions run URL: https://github.com/tsorguc/web-lab13-countries/actions/runs/<FAILED_RUN_ID>
+- Failed GitHub Actions run URL: [https://github.com/tsorguc/web-lab13-countries/actions/runs/52782702249>](https://github.com/tsorguc/web-lab13-countries/actions/runs/52782702249)
