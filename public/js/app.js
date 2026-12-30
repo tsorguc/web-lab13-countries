@@ -9,7 +9,7 @@ function renderMessage(text, isError) {
 function showCountries() {
   const name = $.trim($('#country').val());
   if (!name) {
-    renderMessage('Please enter a country name.', true);
+    renderMessage('Please enter a country name or 2-letter code.', true);
     return;
   }
 
@@ -23,39 +23,47 @@ function showCountries() {
         return;
       }
 
+      const yearLabel = res.year ? ' (' + res.year + ')' : '';
       const $result = $('#result').empty();
+
       list.forEach(function (c) {
         const $card = $('<div class="card card-body">');
-        const $header = $('<div class="d-flex align-items-center gap-3 mb-3">');
-
-        if (c.flag) {
-          $header.append(
-            $('<img class="border rounded" width="64" height="42" style="object-fit: cover;">')
-              .attr('src', c.flag)
-              .attr('alt', c.flagAlt || ('Flag of ' + c.name))
-          );
-        }
-
-        const $titleWrap = $('<div>');
-        $titleWrap.append(
+        const $header = $('<div class="mb-3">').append(
           $('<h2 class="h5 mb-0">').append(
             document.createTextNode(c.name + ' '),
             $('<span class="badge text-bg-secondary">').text(c.code)
           ),
           $('<div class="text-muted small">').text(c.officialName)
         );
-        $header.append($titleWrap);
 
-        const $details = $('<dl class="row mb-0 small">').append(
-          $('<dt class="col-sm-4">').text('Capital'),
-          $('<dd class="col-sm-8">').text(c.capital),
+        const bordersText = Array.isArray(c.borders) && c.borders.length > 0
+          ? c.borders.join(', ')
+          : 'None listed';
+
+        const $details = $('<dl class="row mb-3 small">').append(
           $('<dt class="col-sm-4">').text('Region'),
           $('<dd class="col-sm-8">').text(c.region),
-          $('<dt class="col-sm-4">').text('Population'),
-          $('<dd class="col-sm-8 mb-0">').text(c.populationFormatted)
+          $('<dt class="col-sm-4">').text('Borders'),
+          $('<dd class="col-sm-8">').text(bordersText),
+          $('<dt class="col-sm-4">').text('Public holidays' + yearLabel),
+          $('<dd class="col-sm-8 mb-0">').text(String(c.holidayCount))
         );
 
         $card.append($header, $details);
+
+        if (Array.isArray(c.holidays) && c.holidays.length > 0) {
+          const $holidayList = $('<ul class="list-group list-group-flush small border-top pt-2 mb-0">');
+          c.holidays.forEach(function (h) {
+            $holidayList.append(
+              $('<li class="list-group-item px-0 py-1 d-flex justify-content-between gap-2">').append(
+                $('<span>').text(h.name),
+                $('<span class="text-muted text-nowrap">').text(h.date)
+              )
+            );
+          });
+          $card.append($holidayList);
+        }
+
         $result.append($card);
       });
     })

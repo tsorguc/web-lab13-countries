@@ -2,9 +2,9 @@
 
 ![CI](https://github.com/tsorguc/web-lab13-countries/actions/workflows/ci.yml/badge.svg)
 
-**Live:** https://<your-app>.up.railway.app   <!-- replace with your deployed Railway or Render URL -->
+**Live:** https://web-lab13-countries-production.up.railway.app
 
-A small PHP backend and Bootstrap/jQuery frontend that lets you search countries and view their capital, region, population, and flag using the public [REST Countries v3.1 API](https://restcountries.com/).
+A small PHP backend and Bootstrap/jQuery frontend that lets you search countries by name or ISO code and view their region, bordering countries, and public holidays using the public, keyless [Nager.Date API](https://date.nager.at/).
 
 ## Run it locally
 
