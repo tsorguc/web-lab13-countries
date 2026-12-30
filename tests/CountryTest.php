@@ -28,7 +28,7 @@ class CountryTest extends TestCase
         $this->assertSame([
             'name'         => 'Bosnia and Herzegovina',
             'officialName' => 'Bosnia and Herzegovina',
-            'code'         => 'WRONG_CODE',
+            'code'         => 'BA',
             'region'       => 'Europe',
             'borders'      => ['Croatia', 'Montenegro', 'Serbia'],
             'holidayCount' => 2,
